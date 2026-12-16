@@ -33,7 +33,9 @@
     padding: 10px 10px calc(86px + env(safe-area-inset-bottom));
   }
   .wrap {
+    width: 100%;
     max-width: 960px;
+    box-sizing: border-box;
     margin: 0 auto;
     background: #FAF8F5;
     border: 1px solid #C9B596;
@@ -179,9 +181,10 @@
     gap: 12px;
   }
   @media (min-width: 680px) {
-    .grid { grid-template-columns: repeat(2, 1fr); }
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   .card {
+    min-width: 0;
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 14px;
