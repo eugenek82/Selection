@@ -1,0 +1,1260 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>김유진, 회원권 Selection</title>
+<style>
+  @font-face {
+    font-family: "MaruBuri";
+    src: url("MaruBuri-Regular.woff") format("woff");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "MaruBuri";
+    src: url("MaruBuri-Bold.woff") format("woff");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+  }
+  :root {
+    color-scheme: light;
+    --bg: #EAE3D8;
+    --surface: #FFFFFF;
+    --surface-soft: #F1ECE4;
+    --ink: #241B15;
+    --ink-muted: #6E6257;
+    --burgundy: #661727;
+    --burgundy-soft: #F3E4E7;
+    --border: #E2D9CC;
+    --gold: #8E6E42;
+    --shadow: 0 2px 10px rgba(36, 27, 21, 0.04);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "MaruBuri", Hahmlet, Pretendard, serif;
+    line-height: 1.5;
+  }
+  body {
+    padding: 10px 10px calc(86px + env(safe-area-inset-bottom));
+  }
+  .wrap {
+    max-width: 960px;
+    margin: 0 auto;
+    background: #FAF8F5;
+    border: 1px solid #C9B596;
+    border-radius: 14px;
+    padding: 18px 14px 20px;
+    box-shadow: 0 6px 24px rgba(36, 27, 21, 0.07);
+  }
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 16px;
+  }
+  .brand-eyebrow {
+    font-family: "MaruBuri", Hahmlet, serif;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    color: var(--gold);
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  h1 {
+    margin: 0;
+    font-family: "MaruBuri", Hahmlet, serif;
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .subtitle {
+    margin: 4px 0 0;
+    font-size: 12.5px;
+    color: var(--ink-muted);
+  }
+  .btn-add {
+    flex-shrink: 0;
+    background: var(--burgundy);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 9px 13px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .search-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .search-input {
+    flex: 1;
+    min-width: 0;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 14px;
+    color: var(--ink);
+    font-family: inherit;
+  }
+  .budget-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 13px 14px;
+    margin-bottom: 12px;
+    box-shadow: var(--shadow);
+  }
+  .budget-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    font-size: 13px;
+  }
+  .budget-val {
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+    color: var(--burgundy);
+    font-size: 14px;
+  }
+  input[type="range"] {
+    width: 100%;
+    accent-color: var(--burgundy);
+    margin: 4px 0 10px;
+  }
+  .chips-scroll {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 2px;
+    scrollbar-width: none;
+  }
+  .chips-scroll::-webkit-scrollbar { display: none; }
+  .chip {
+    flex-shrink: 0;
+    background: var(--surface-soft);
+    color: var(--ink-muted);
+    border: 1px solid transparent;
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 12.5px;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .chip.active {
+    background: var(--burgundy);
+    color: #fff;
+    font-weight: 600;
+  }
+  .filter-section {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .filter-label {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--ink-muted);
+    margin-right: 4px;
+    flex-shrink: 0;
+    align-self: center;
+  }
+  .meta-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 14px 0 10px;
+    font-size: 13px;
+    color: var(--ink-muted);
+  }
+  .meta-count strong { color: var(--ink); }
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  @media (min-width: 680px) {
+    .grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 15px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .badge {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: var(--surface-soft);
+    color: var(--ink-muted);
+  }
+  .badge.urgent {
+    background: var(--burgundy-soft);
+    color: var(--burgundy);
+  }
+  .badge.demo {
+    border: 1px dashed var(--border);
+    background: transparent;
+  }
+  .card-title {
+    margin: 4px 0 0;
+    font-family: Hahmlet, serif;
+    font-size: 17px;
+    font-weight: 700;
+  }
+  .card-sub {
+    font-size: 12.5px;
+    color: var(--ink-muted);
+    margin-top: 2px;
+  }
+  .price-block {
+    background: var(--surface-soft);
+    border-radius: 10px;
+    padding: 10px 12px;
+  }
+  .price-main {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  .price-label { font-size: 12px; color: var(--ink-muted); }
+  .price-num {
+    font-variant-numeric: tabular-nums;
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--burgundy);
+  }
+  .price-total {
+    margin-top: 6px;
+    padding-top: 6px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--ink-muted);
+  }
+  .price-total strong {
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+  .card-note {
+    font-size: 13px;
+    color: var(--ink);
+  }
+  .card-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 4px;
+    gap: 8px;
+  }
+  .btn-ghost {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--ink-muted);
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 12px;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .btn-ghost.danger { color: var(--burgundy); }
+  .empty {
+    text-align: center;
+    padding: 36px 16px;
+    background: var(--surface);
+    border: 1px dashed var(--border);
+    border-radius: 14px;
+    color: var(--ink-muted);
+    font-size: 14px;
+  }
+  .bottom-bar {
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    z-index: 20;
+  }
+  .bottom-inner {
+    width: 100%;
+    max-width: 960px;
+    display: flex;
+    gap: 8px;
+  }
+  .btn-link {
+    flex: 1;
+    text-align: center;
+    text-decoration: none;
+    padding: 11px 12px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .btn-secondary {
+    background: var(--surface-soft);
+    color: var(--ink);
+    border: 1px solid var(--border);
+  }
+  .btn-primary {
+    background: var(--burgundy);
+    color: #fff;
+  }
+  .tabs-bar {
+    display: flex;
+    gap: 6px;
+    background: var(--surface-soft);
+    padding: 4px;
+    border-radius: 12px;
+    margin-bottom: 14px;
+  }
+  .tab-btn {
+    flex: 1;
+    border: none;
+    background: transparent;
+    color: var(--ink-muted);
+    padding: 9px 10px;
+    border-radius: 9px;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .tab-btn.active {
+    background: var(--surface);
+    color: var(--burgundy);
+    box-shadow: var(--shadow);
+  }
+  .tax-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+    margin-bottom: 14px;
+  }
+  .tax-card h3 {
+    margin: 0 0 12px;
+    font-family: Hahmlet, serif;
+    font-size: 16px;
+  }
+  .tax-result {
+    background: var(--surface-soft);
+    border-radius: 12px;
+    padding: 13px;
+    margin-top: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    font-size: 13px;
+  }
+  .tax-row {
+    display: flex;
+    justify-content: space-between;
+    color: var(--ink-muted);
+  }
+  .tax-row strong {
+    color: var(--ink);
+    font-family: "JetBrains Mono", Pretendard, monospace;
+  }
+  .tax-row.total {
+    border-top: 1px solid var(--border);
+    padding-top: 8px;
+    margin-top: 2px;
+    font-size: 14.5px;
+    color: var(--ink);
+    font-weight: 700;
+  }
+  .tax-row.total strong { color: var(--burgundy); font-size: 16px; }
+  .tax-note {
+    font-size: 11.5px;
+    color: var(--ink-muted);
+    margin-top: 8px;
+  }
+  .hidden { display: none !important; }
+  /* Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(20, 14, 10, 0.55);
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+    z-index: 40;
+    padding: 12px;
+  }
+  .modal-backdrop.open { display: flex; }
+  @media (min-width: 600px) {
+    .modal-backdrop { align-items: center; }
+  }
+  .modal {
+    width: 100%;
+    max-width: 480px;
+    background: var(--surface);
+    border-radius: 16px;
+    padding: 18px;
+    border: 1px solid var(--border);
+    max-height: 88vh;
+    overflow-y: auto;
+  }
+  .modal h2 {
+    margin: 0 0 12px;
+    font-family: Hahmlet, serif;
+    font-size: 18px;
+  }
+  .field { margin-bottom: 10px; }
+  .field label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-muted);
+    margin-bottom: 4px;
+  }
+  .field input, .field select {
+    width: 100%;
+    padding: 9px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 14px;
+    font-family: inherit;
+  }
+  .field-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .modal-btns {
+    display: flex;
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .modal-btns button {
+    flex: 1;
+    padding: 11px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    border: none;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <div class="brand-eyebrow">KGMMA 정회원사</div>
+      <h1>김유진, 회원권 Selection</h1>
+      <p class="subtitle">1억 이하 급매·실속 회원권과 입회 혜택 한눈에 비교</p>
+    </div>
+    <div style="display:flex;gap:6px;align-items:center;">
+      <button class="btn-ghost" id="toggleAdminBtn" style="font-size:11.5px;padding:6px 9px;">관리</button>
+      <button class="btn-add hidden" id="openAddBtn">+ 매물 추가</button>
+    </div>
+  </header>
+
+  <div class="tabs-bar">
+    <button class="tab-btn active" id="tabSearchBtn">매물 검색</button>
+    <button class="tab-btn" id="tabTaxBtn">세금·부대비용 계산기</button>
+  </div>
+
+  <div id="searchPanel">
+  <div class="search-row">
+    <input type="text" class="search-input" id="searchInput" placeholder="찾는 매물 검색">
+  </div>
+
+  <div class="budget-box">
+    <div class="budget-head">
+      <span>예산 구간 (1억 이하 전용)</span>
+      <span class="budget-val" id="budgetLabel">전체 (1억 이하)</span>
+    </div>
+    <input type="range" id="budgetRange" min="1000" max="10000" step="500" value="10000">
+    <div class="chips-scroll" id="budgetPresets">
+      <button class="chip active" data-mode="all" data-val="10000">전체</button>
+      <button class="chip" data-mode="max" data-val="3000">3,000 이하</button>
+      <button class="chip" data-mode="max" data-val="5000">5,000 이하</button>
+      <button class="chip" data-mode="max" data-val="10000">1억 이하</button>
+    </div>
+  </div>
+
+  <div class="filter-section">
+    <div class="chips-scroll" id="regionFilters">
+      <span class="filter-label">지역</span>
+      <button class="chip active" data-region="전체">전체</button>
+      <button class="chip" data-region="수도권">수도권</button>
+      <button class="chip" data-region="강원·충청">강원·충청</button>
+      <button class="chip" data-region="제주">제주</button>
+      <button class="chip" data-region="영남">영남</button>
+      <button class="chip" data-region="해외">일본·해외</button>
+    </div>
+    <div class="chips-scroll" id="typeFilters">
+      <span class="filter-label">구분</span>
+      <button class="chip active" data-type="전체">전체</button>
+      <button class="chip" data-type="정회원">정회원</button>
+      <button class="chip" data-type="주중회원">주중회원</button>
+      <button class="chip" data-type="이용권">이용권</button>
+      <button class="chip" data-type="리조트">리조트·콘도</button>
+      <button class="chip" data-type="피트니스">호텔·피트니스</button>
+    </div>
+  </div>
+
+  <div class="meta-bar">
+    <span class="meta-count">검색 결과 <strong id="countNum">0</strong>건</span>
+    <span style="font-size:11.5px;">부대비용·수수료 별도</span>
+  </div>
+
+  <div class="grid" id="listingGrid"></div>
+  </div>
+
+  <div id="taxPanel" class="hidden">
+    <div class="tax-card">
+      <h3>매수 시 총 필요자금 계산</h3>
+      <div id="taxTypeBtns" style="display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:12px;">
+        <button type="button" class="chip active" data-rate="0.022" style="padding:7px 4px;font-size:12px;text-align:center;">회원제 2.2%</button>
+        <button type="button" class="chip" data-rate="0.046" style="padding:7px 4px;font-size:12px;text-align:center;">등기제 4.6%</button>
+        <button type="button" class="chip" data-rate="0.022" data-nostamp="1" style="padding:7px 4px;font-size:12px;text-align:center;">호텔 피트니스 2.2%</button>
+        <button type="button" class="chip" data-rate="0" data-nostamp="1" style="padding:7px 4px;font-size:12px;text-align:center;">이용권 0%</button>
+      </div>
+      <div class="field">
+        <label>매매가 (원)</label>
+        <input type="text" inputmode="numeric" id="buyPrice" value="" placeholder="0">
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label>명의개서료 (원)</label>
+          <input type="text" inputmode="numeric" id="buyTransfer" value="" placeholder="0">
+        </div>
+        <div class="field">
+          <label>인지대 (원 · 없으면 0)</label>
+          <input type="text" inputmode="numeric" id="buyStamp" value="" placeholder="0">
+        </div>
+      </div>
+      <div class="tax-result" id="buyResult"></div>
+      <div class="tax-note" id="buyTaxNote">※ 중개수수료 별도 (금액·조건별 상담 시 안내)</div>
+    </div>
+
+    <div class="tax-card">
+      <h3>매도 시 양도소득세 계산</h3>
+      <div class="field-row">
+        <div class="field">
+          <label>매도가 (원)</label>
+          <input type="text" inputmode="numeric" id="sellPrice" value="" placeholder="0">
+        </div>
+        <div class="field">
+          <label>당초 취득가 (원)</label>
+          <input type="text" inputmode="numeric" id="sellOrigPrice" value="" placeholder="0">
+        </div>
+      </div>
+      <div class="field">
+        <label>필요경비 합계 (취득세·개서료·수수료, 원)</label>
+        <input type="text" inputmode="numeric" id="sellExpense" value="" placeholder="0">
+      </div>
+      <div class="tax-result" id="sellResult"></div>
+      <div class="tax-note">※ 개인 기본공제 연 250만 원 적용 기준 예상치이며, 타 양도소득 합산·법인 여부에 따라 달라질 수 있습니다.</div>
+    </div>
+  </div>
+</div>
+
+<div class="bottom-bar">
+  <div class="bottom-inner">
+    <a class="btn-link btn-primary" href="tel:010-8712-7722">전화 문의 · 010-8712-7722</a>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="detailBackdrop">
+  <div class="modal">
+    <div class="badges" id="dBadges" style="margin-bottom:6px;"></div>
+    <h2 id="dTitle" style="margin:0 0 10px;"></h2>
+    <div class="price-block" style="margin-bottom:12px;">
+      <div class="price-main">
+        <span class="price-label">매매 호가</span>
+        <span class="price-num" id="dPrice"></span>
+      </div>
+    </div>
+    <div id="dDetails" style="background:var(--surface-soft);border-radius:10px;padding:12px 14px;font-size:13.5px;line-height:1.65;color:var(--ink);margin-bottom:10px;"></div>
+    <div id="dFees" style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:10px 14px;font-size:13px;line-height:1.65;color:var(--ink);margin-bottom:10px;"></div>
+    <button type="button" class="btn-link btn-secondary" id="dToCalcBtn" style="width:100%;margin-bottom:12px;cursor:pointer;font-family:inherit;color:var(--burgundy);border-color:var(--burgundy);">이 매물로 세금 계산기 바로 넣기</button>
+    <div style="font-size:11.5px;color:var(--ink-muted);margin-bottom:12px;">※ 중개수수료 및 등기제 법무사·채권 비용은 조건별 상이합니다. (문자·전화: 010-8712-7722)</div>
+    <div style="display:flex;gap:8px;margin-bottom:8px;">
+      <a class="btn-link btn-primary" href="tel:010-8712-7722">바로 전화 문의 · 010-8712-7722</a>
+    </div>
+    <button type="button" class="btn-ghost" id="closeDetailBtn" style="width:100%;padding:10px;">닫기</button>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal">
+    <h2 id="modalTitle">매물 추가</h2>
+    <input type="hidden" id="editId">
+    <div class="field">
+      <label>매물명</label>
+      <input type="text" id="fName" placeholder="예: 타미우스CC 제우스플러스">
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label>매매가 (만원)</label>
+        <input type="number" id="fPrice" placeholder="3300">
+      </div>
+      <div class="field">
+        <label>상품 형태</label>
+        <select id="fForm">
+          <option value="회원제">회원제</option>
+          <option value="등기제">등기제</option>
+          <option value="이용권">이용권</option>
+        </select>
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label>지역</label>
+        <select id="fRegion">
+          <option value="수도권">수도권</option>
+          <option value="강원·충청">강원·충청</option>
+          <option value="제주">제주</option>
+          <option value="전국">전국 체인</option>
+          <option value="영남">영남</option>
+          <option value="해외">해외</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>구분</label>
+        <select id="fType">
+          <option value="정회원">정회원</option>
+          <option value="주중회원">주중회원</option>
+          <option value="이용권">이용권</option>
+          <option value="리조트">리조트</option>
+          <option value="피트니스">호텔·피트니스</option>
+        </select>
+      </div>
+    </div>
+    <div class="field">
+      <label>입회 혜택 · 주요 조건</label>
+      <input type="text" id="fNote" placeholder="예: 정1+지정1 / 주중·주말 그린피 우대 / 월 4회 부킹">
+    </div>
+    <div class="field">
+      <label style="display:flex;align-items:center;"><input type="checkbox" id="fUrgent" style="width:auto;margin-right:6px;">급매 배지 표시</label>
+    </div>
+    <div class="modal-btns">
+      <button type="button" class="btn-secondary" id="cancelModalBtn">취소</button>
+      <button type="button" class="btn-primary" id="saveModalBtn">저장</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const DEFAULT_LISTINGS = [
+  {
+    id: "sono_half_family",
+    name: "소노호텔앤리조트 하프 패밀리",
+    price: 370,
+    form: "등기제",
+    region: "전국",
+    type: "리조트",
+    urgent: true,
+    transferFee: 394000,
+    stampFee: 20000,
+    note: "가족 4인(카드 4장) · 연 20박(성수기 추첨 없음) · 오션월드·직영골프장 30~50% 할인"
+  },
+  {
+    id: "sono_suite",
+    name: "소노호텔앤리조트 스위트",
+    price: 1050,
+    form: "등기제",
+    region: "전국",
+    type: "리조트",
+    urgent: true,
+    transferFee: 394000,
+    note: "가족 5인(카드 5장) · 연 45박(30+주중15) · 오션월드·스키 30~50% / 직영골프 30% 할인"
+  },
+  {
+    id: "kensington_16",
+    name: "켄싱턴리조트 16평 미통합",
+    price: 130,
+    form: "등기제",
+    region: "전국",
+    type: "리조트",
+    urgent: true,
+    note: "회원 4인 등재 · 설악·경주·충주·제주 5곳 회원가 연 30박 (타 지점 준회원가)"
+  },
+  {
+    id: "volcano_master",
+    name: "제주 볼카노CC 마스터 이용권",
+    price: 1100,
+    form: "이용권",
+    region: "제주",
+    type: "이용권",
+    urgent: true,
+    transferFee: 880000,
+    note: "그린피: 1인 주중 4.8만 / 주말 10.2만 (개소세 없음 · 카트비 별도) · 연 20회 무기명 4인 라운딩 · 위임 가능"
+  },
+  {
+    id: "phoenix_suite_30",
+    name: "휘닉스중앙 스위트 30평",
+    price: 1300,
+    form: "회원제",
+    region: "전국",
+    type: "리조트",
+    urgent: true,
+    note: "만기 20년 전액반환형(분양가 2,350만) · 회원 4인 · 평창·제주 연 30박 · 태기산CC 할인"
+  },
+  {
+    id: "bobos_haesolia",
+    name: "보보스CC 통합회원권 (용인 해솔리아CC)",
+    price: 1800,
+    form: "이용권",
+    region: "수도권",
+    type: "이용권",
+    urgent: true,
+    transferFee: 330000,
+    note: "그린피: 해솔리아 주중·주말 30% 할인 (이벤트 중복 적용) · 일본 보보스 이용 · 중복 가능 구좌"
+  },
+  {
+    id: "hanwha_suite_corp",
+    name: "한화리조트 스위트 법인 무기명",
+    price: 1950,
+    form: "등기제",
+    region: "전국",
+    type: "리조트",
+    urgent: true,
+    note: "VAT 포함 · 33~38평(로얄 업그레이드 가능) · 무기명카드 · 전국 체인 연 30박 회원가"
+  },
+  {
+    id: "tamius_zeus",
+    name: "타미우스CC 제우스플러스",
+    price: 3300,
+    form: "등기제",
+    region: "제주",
+    type: "정회원",
+    urgent: true,
+    transferFee: 1500000,
+    transferNote: "개인 1,500,000원 / 법인 2,500,000원",
+    note: "정1+지정1+동반+무기명(위임) · 그린피(개소세 별도): 정회원 면제 / 지정 주중 면제·주말 3만 / 동반 5.5·8.5만 / 무기명 6.5·9.5만 · 연 3회 팀 면제(개소세 별도) · 주중 2인 · 골프텔 회원대우"
+  },
+  {
+    id: "tamius_zeus_4100",
+    name: "타미우스CC 제우스 회원권",
+    price: 4100,
+    form: "회원제",
+    region: "제주",
+    type: "정회원",
+    urgent: true,
+    transferFee: 1500000,
+    transferNote: "개인 1,500,000원 / 법인 2,500,000원",
+    note: "20년 반환형 · 정1+지정1+동반+무기명(위임) · 그린피(개소세 별도): 정회원 면제 / 지정 주중 면제·주말 3만 / 동반 5.5·8.5만 / 무기명 6.5·9.5만 · 연 3회 팀 면제(개소세 별도) · 주중 2인 · 골프텔 회원대우"
+  },
+  {
+    id: "lotte_suite_30",
+    name: "롯데리조트 스위트 30평 무기명",
+    price: 4800,
+    form: "회원제",
+    region: "전국",
+    type: "리조트",
+    urgent: true,
+    note: "만기 2030년 · 무기명 5장(또는 기명2+무기명3) · 속초·부여·김해 연 30박 (법인 추천)"
+  },
+  {
+    id: "cheonryong_weekday",
+    name: "천룡CC 주중회원권",
+    price: 5200,
+    form: "회원제",
+    region: "강원·충청",
+    type: "주중회원",
+    urgent: true,
+    note: "그린피: 정회원 주중 10만 / 지정 주중 16만 · 정1+지정1(단독 부킹 가능) · 1일 1팀 횟수 제한 없음"
+  },
+  {
+    id: "castlex_jeju",
+    name: "제주캐슬렉스CC 골프텔 회원권",
+    price: 8500,
+    form: "회원제",
+    region: "제주",
+    type: "리조트",
+    urgent: true,
+    transferFee: 770000,
+    note: "그린피: 정회원·무기명 6.1만/7.6만 · 동반·위임 9.1만/11.1만(개소세 포함) · 정2+동반3+무기명1 · 골프텔 연 30박"
+  }
+];
+
+let state = {
+  budgetMode: "all",
+  budgetVal: 10000,
+  region: "전체",
+  type: "전체",
+  query: "",
+  adminMode: false
+};
+
+function getAllListings() {
+  const map = new Map();
+  for (const item of DEFAULT_LISTINGS) {
+    if (localStorage.getItem("deleted_" + item.id) === "1") continue;
+    const saved = localStorage.getItem("listing_" + item.id);
+    map.set(item.id, saved ? JSON.parse(saved) : item);
+  }
+  for (let i = 0; i < localStorage.length; i++) {
+    const k = localStorage.key(i);
+    if (k && k.startsWith("listing_")) {
+      const id = k.slice(8);
+      if (localStorage.getItem("deleted_" + id) === "1") continue;
+      if (!map.has(id)) {
+        try { map.set(id, JSON.parse(localStorage.getItem(k))); } catch {}
+      }
+    }
+  }
+  return Array.from(map.values()).sort((a, b) => a.price - b.price);
+}
+
+function formatMoney(manwon) {
+  const clean = Math.round(manwon * 100) / 100;
+  if (clean >= 10000) {
+    const eok = Math.floor(clean / 10000);
+    const rest = Math.round((clean % 10000) * 100) / 100;
+    return rest === 0 ? `${eok}억 원` : `${eok}억 ${rest.toLocaleString()}만 원`;
+  }
+  return `${clean.toLocaleString()}만 원`;
+}
+
+function getStampTax(priceWon) {
+  if (buyTaxRate === 0 || buyNoStamp || priceWon <= 0) return 0;
+  if (priceWon <= 30000000) return 20000;
+  if (priceWon <= 30000000) return 20000;
+  if (priceWon <= 50000000) return 40000;
+  if (priceWon <= 100000000) return 70000;
+  if (priceWon <= 1000000000) return 150000;
+  return 350000;
+}
+
+function calcTotal(item) {
+  const acqTax = item.noTax ? 0 : Math.round(item.price * 0.022);
+  const stamp = item.noTax ? 0 : (item.stampFee !== undefined ? Number(item.stampFee) : getStampTax(item.price));
+  const transfer = item.transferFee !== undefined ? Number(item.transferFee) : 55;
+  return item.price + acqTax + stamp + transfer;
+}
+
+function render() {
+  const items = getAllListings().filter(it => {
+    if (state.budgetMode === "max" && it.price > state.budgetVal) return false;
+    if (state.budgetMode === "min" && it.price < state.budgetVal) return false;
+    if (state.region !== "전체" && it.region !== state.region) return false;
+    if (state.type === "급매" && !it.urgent) return false;
+    if (state.type !== "전체" && state.type !== "급매" && it.type !== state.type) return false;
+    if (state.query) {
+      const q = state.query.toLowerCase();
+      const hay = `${it.name} ${it.region} ${it.type} ${it.note}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  document.getElementById("countNum").textContent = items.length;
+  const grid = document.getElementById("listingGrid");
+  if (!items.length) {
+    grid.innerHTML = `<div class="empty">조건에 맞는 매물이 없어요.<br>예산 상한을 늘리거나 필터를 바꿔 보세요.</div>`;
+    return;
+  }
+  grid.innerHTML = items.map(it => {
+    return `
+      <div class="card">
+        <div class="card-top">
+          <div>
+            <div class="badges">
+              ${it.urgent ? `<span class="badge urgent">급매</span>` : ""}
+              <span class="badge">${it.region}</span>
+              <span class="badge">${it.type}</span>
+              ${it.form ? `<span class="badge">${it.form}</span>` : ""}
+            </div>
+            <div class="card-title">${it.name}</div>
+          </div>
+        </div>
+        <div class="price-block">
+          <div class="price-main">
+            <span class="price-label">매매 호가</span>
+            <span class="price-num">${formatMoney(it.price)}</span>
+          </div>
+        </div>
+        <div class="card-note">${it.note || ""}</div>
+        <div class="card-actions" style="margin-top:4px;">
+          <button type="button" class="btn-ghost" style="flex:1;color:var(--burgundy);border-color:var(--burgundy-soft);background:var(--burgundy-soft);font-weight:600;" onclick="openDetail('${it.id}')">상세 보기 · 문의</button>
+          <a class="btn-ghost" style="text-decoration:none;text-align:center;color:var(--ink);font-weight:600;" href="tel:010-8712-7722">전화</a>
+        </div>
+        ${state.adminMode ? `<div class="card-actions">
+          <button class="btn-ghost" onclick="openEdit('${it.id}')">수정</button>
+          <button class="btn-ghost danger" onclick="deleteItem('${it.id}')">삭제</button>
+        </div>` : ""}
+      </div>
+    `;
+  }).join("");
+}
+
+function updateBudgetLabel(mode, val) {
+  const el = document.getElementById("budgetLabel");
+  if (mode === "all") el.textContent = "전체 (1억 이하)";
+  else el.textContent = `${formatMoney(Number(val))} 이하`;
+}
+
+document.getElementById("budgetRange").addEventListener("input", e => {
+  const val = Number(e.target.value);
+  state.budgetVal = val;
+  state.budgetMode = val >= 10000 ? "all" : "max";
+  updateBudgetLabel(state.budgetMode, val);
+  document.querySelectorAll("#budgetPresets .chip").forEach(c => {
+    c.classList.toggle("active", c.dataset.mode === state.budgetMode && Number(c.dataset.val) === val);
+  });
+  render();
+});
+
+document.querySelectorAll("#budgetPresets .chip").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const mode = btn.dataset.mode;
+    const val = Number(btn.dataset.val);
+    state.budgetMode = mode;
+    state.budgetVal = val;
+    document.getElementById("budgetRange").value = val;
+    updateBudgetLabel(mode, val);
+    document.querySelectorAll("#budgetPresets .chip").forEach(c => c.classList.remove("active"));
+    btn.classList.add("active");
+    render();
+  });
+});
+
+document.querySelectorAll("#regionFilters .chip").forEach(btn => {
+  btn.addEventListener("click", () => {
+    state.region = btn.dataset.region;
+    document.querySelectorAll("#regionFilters .chip").forEach(c => c.classList.remove("active"));
+    btn.classList.add("active");
+    render();
+  });
+});
+
+document.querySelectorAll("#typeFilters .chip").forEach(btn => {
+  btn.addEventListener("click", () => {
+    state.type = btn.dataset.type;
+    document.querySelectorAll("#typeFilters .chip").forEach(c => c.classList.remove("active"));
+    btn.classList.add("active");
+    render();
+  });
+});
+
+document.getElementById("searchInput").addEventListener("input", e => {
+  state.query = e.target.value.trim();
+  render();
+});
+
+document.getElementById("toggleAdminBtn").addEventListener("click", () => {
+  state.adminMode = !state.adminMode;
+  document.getElementById("toggleAdminBtn").textContent = state.adminMode ? "완료" : "관리";
+  document.getElementById("openAddBtn").classList.toggle("hidden", !state.adminMode);
+  render();
+});
+
+const detailModal = document.getElementById("detailBackdrop");
+document.getElementById("closeDetailBtn").addEventListener("click", () => {
+  detailModal.classList.remove("open");
+});
+detailModal.addEventListener("click", e => {
+  if (e.target === detailModal) detailModal.classList.remove("open");
+});
+
+function getItemTaxMeta(item) {
+  const priceWon = Number(item.price) * 10000;
+  const isFitness = item.type === "피트니스";
+  const isUse = item.form === "이용권" || item.type === "이용권";
+  const isReg = item.form === "등기제";
+  const rate = isUse ? 0 : (isReg ? 0.046 : 0.022);
+  let stampWon = 0;
+  if (item.stampFee !== undefined) {
+    stampWon = Number(item.stampFee);
+  } else if (!isUse && !isFitness && priceWon > 0) {
+    if (priceWon <= 30000000) stampWon = 20000;
+    else if (priceWon <= 50000000) stampWon = 40000;
+    else if (priceWon <= 100000000) stampWon = 70000;
+    else if (priceWon <= 1000000000) stampWon = 150000;
+    else stampWon = 350000;
+  }
+  const rateLabel = isUse ? "0% (이용권 비과세)" : isFitness ? "2.2% (호텔 피트니스)" : isReg ? "4.6% (등기제)" : "2.2% (회원제)";
+  return { priceWon, isFitness, isUse, isReg, rate, stampWon, rateLabel };
+}
+
+window.openDetail = function(id) {
+  const item = getAllListings().find(x => x.id === id);
+  if (!item) return;
+  document.getElementById("dBadges").innerHTML = `
+    ${item.urgent ? `<span class="badge urgent">급매</span>` : ""}
+    <span class="badge">${item.region}</span>
+    <span class="badge">${item.type}</span>
+    ${item.form ? `<span class="badge">${item.form}</span>` : ""}
+  `;
+  document.getElementById("dTitle").textContent = item.name;
+  document.getElementById("dPrice").textContent = formatMoney(item.price);
+  const lines = (item.note || "상세 조건은 전화·문자로 안내해 드립니다.")
+    .split(" · ")
+    .map(s => `<div style="margin-bottom:4px;">• ${s}</div>`)
+    .join("");
+  document.getElementById("dDetails").innerHTML = lines;
+
+  const meta = getItemTaxMeta(item);
+  const transferTxt = item.transferNote
+    ? item.transferNote
+    : (item.transferFee !== undefined ? `${Number(item.transferFee).toLocaleString()}원` : "확인 후 안내");
+  document.getElementById("dFees").innerHTML = `
+    <div style="font-weight:600;color:var(--burgundy);margin-bottom:4px;">부대비용 안내</div>
+    <div style="display:flex;justify-content:space-between;"><span>취득세율</span><strong>${meta.rateLabel}</strong></div>
+    <div style="display:flex;justify-content:space-between;"><span>인지대</span><strong>${meta.stampWon.toLocaleString()}원</strong></div>
+    <div style="display:flex;justify-content:space-between;"><span>명의개서료</span><strong>${transferTxt}</strong></div>
+  `;
+
+  document.getElementById("dToCalcBtn").onclick = () => {
+    detailModal.classList.remove("open");
+    document.getElementById("tabTaxBtn").click();
+    const btns = document.querySelectorAll("#taxTypeBtns .chip");
+    let targetBtn = btns[0];
+    if (meta.isUse) targetBtn = btns[3];
+    else if (meta.isFitness) targetBtn = btns[2];
+    else if (meta.isReg) targetBtn = btns[1];
+    else targetBtn = btns[0];
+    targetBtn.click();
+    document.getElementById("buyPrice").value = meta.priceWon.toLocaleString();
+    document.getElementById("buyStamp").value = meta.stampWon.toLocaleString();
+    document.getElementById("buyTransfer").value = item.transferFee ? Number(item.transferFee).toLocaleString() : "";
+    calcBuyTax();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  detailModal.classList.add("open");
+};
+
+const modal = document.getElementById("modalBackdrop");
+document.getElementById("openAddBtn").addEventListener("click", () => {
+  document.getElementById("modalTitle").textContent = "새 매물 추가";
+  document.getElementById("editId").value = "";
+  document.getElementById("fName").value = "";
+  document.getElementById("fPrice").value = "";
+  document.getElementById("fForm").value = "회원제";
+  document.getElementById("fRegion").value = "수도권";
+  document.getElementById("fType").value = "정회원";
+  document.getElementById("fNote").value = "";
+  document.getElementById("fUrgent").checked = false;
+  modal.classList.add("open");
+});
+
+window.openEdit = function(id) {
+  const item = getAllListings().find(x => x.id === id);
+  if (!item) return;
+  document.getElementById("modalTitle").textContent = "매물 수정";
+  document.getElementById("editId").value = item.id;
+  document.getElementById("fName").value = item.name;
+  document.getElementById("fPrice").value = item.price;
+  document.getElementById("fForm").value = item.form || "회원제";
+  document.getElementById("fRegion").value = item.region;
+  document.getElementById("fType").value = item.type;
+  document.getElementById("fNote").value = item.note || "";
+  document.getElementById("fUrgent").checked = !!item.urgent;
+  modal.classList.add("open");
+};
+
+window.deleteItem = function(id) {
+  localStorage.setItem("deleted_" + id, "1");
+  localStorage.removeItem("listing_" + id);
+  render();
+};
+
+document.getElementById("cancelModalBtn").addEventListener("click", () => {
+  modal.classList.remove("open");
+});
+
+document.getElementById("saveModalBtn").addEventListener("click", () => {
+  const name = document.getElementById("fName").value.trim();
+  const price = Number(document.getElementById("fPrice").value);
+  if (!name || !price) return;
+  const id = document.getElementById("editId").value || ("custom_" + Date.now());
+  const obj = {
+    id,
+    name,
+    price,
+    form: document.getElementById("fForm").value,
+    region: document.getElementById("fRegion").value,
+    type: document.getElementById("fType").value,
+    urgent: document.getElementById("fUrgent").checked,
+    note: document.getElementById("fNote").value.trim()
+  };
+  localStorage.removeItem("deleted_" + id);
+  localStorage.setItem("listing_" + id, JSON.stringify(obj));
+  modal.classList.remove("open");
+  render();
+});
+
+render();
+
+// Tabs & Tax calculator
+document.getElementById("tabSearchBtn").addEventListener("click", () => {
+  document.getElementById("tabSearchBtn").classList.add("active");
+  document.getElementById("tabTaxBtn").classList.remove("active");
+  document.getElementById("searchPanel").classList.remove("hidden");
+  document.getElementById("taxPanel").classList.add("hidden");
+});
+
+document.getElementById("tabTaxBtn").addEventListener("click", () => {
+  document.getElementById("tabTaxBtn").classList.add("active");
+  document.getElementById("tabSearchBtn").classList.remove("active");
+  document.getElementById("taxPanel").classList.remove("hidden");
+  document.getElementById("searchPanel").classList.add("hidden");
+  calcBuyTax();
+  calcSellTax();
+});
+
+let buyTaxRate = 0.022;
+let buyNoStamp = false;
+document.querySelectorAll("#taxTypeBtns .chip").forEach(btn => {
+  btn.addEventListener("click", () => {
+    buyTaxRate = Number(btn.dataset.rate);
+    buyNoStamp = btn.dataset.nostamp === "1";
+    document.querySelectorAll("#taxTypeBtns .chip").forEach(c => c.classList.remove("active"));
+    btn.classList.add("active");
+    document.getElementById("buyTaxNote").textContent =
+      buyTaxRate === 0.046
+        ? "※ 등기제는 법무사 보수(부가세 포함)·제증명·국민주택채권(대상 시)·중개수수료 별도이며, 법무사 사무소·매물 조건에 따라 다릅니다."
+        : buyNoStamp && buyTaxRate > 0
+          ? "※ 호텔 피트니스: 취득세 2.2% 적용 · 인지대 없음 (중개수수료 별도)"
+          : "※ 중개수수료 별도 (금액·조건별 상담 시 안내)";
+    const p = parseWonInput("buyPrice");
+    const st = getStampTax(p);
+    document.getElementById("buyStamp").value = st > 0 ? st.toLocaleString() : "0";
+    calcBuyTax();
+  });
+});
+
+function formatWon(won) {
+  const w = Math.round(won);
+  if (w === 0) return "0원";
+  const eok = Math.floor(w / 100000000);
+  const man = Math.floor((w % 100000000) / 10000);
+  const rest = w % 10000;
+  const parts = [];
+  if (eok > 0) parts.push(`${eok.toLocaleString()}억`);
+  if (man > 0) parts.push(`${man.toLocaleString()}만`);
+  if (rest > 0) parts.push(`${rest.toLocaleString()}원`);
+  else parts[parts.length - 1] += " 원";
+  return parts.join(" ");
+}
+
+function parseWonInput(id) {
+  const digits = String(document.getElementById(id).value || "").replace(/[^\d]/g, "");
+  return digits ? Number(digits) : 0;
+}
+
+function formatCommaInput(el) {
+  const digits = String(el.value || "").replace(/[^\d]/g, "");
+  el.value = digits ? Number(digits).toLocaleString() : "";
+}
+
+function calcBuyTax() {
+  const priceWon = parseWonInput("buyPrice");
+  const transferWon = parseWonInput("buyTransfer");
+  const stampWon = parseWonInput("buyStamp");
+  const acqTaxWon = Math.round(priceWon * buyTaxRate);
+  const ratePct = (buyTaxRate * 100).toFixed(1).replace(/\.0$/, "");
+  const isReg = buyTaxRate === 0.046;
+  const regFeeWon = (isReg && priceWon > 0) ? 15000 : 0;
+  const totalWon = priceWon + acqTaxWon + stampWon + regFeeWon + transferWon;
+  document.getElementById("buyResult").innerHTML = `
+    <div class="tax-row"><span>매매 대금</span><strong>${formatWon(priceWon)}</strong></div>
+    <div class="tax-row"><span>취득세 (${ratePct}%)</span><strong>${formatWon(acqTaxWon)}</strong></div>
+    <div class="tax-row"><span>인지대</span><strong>${formatWon(stampWon)}</strong></div>
+    ${isReg ? `<div class="tax-row"><span>등기신청수수료</span><strong>${formatWon(regFeeWon)}</strong></div>` : ""}
+    <div class="tax-row"><span>명의개서료</span><strong>${formatWon(transferWon)}</strong></div>
+    <div class="tax-row total"><span>${isReg ? "기본 합계" : "예상 총 필요자금"}</span><strong>${formatWon(totalWon)}</strong></div>
+  `;
+}
+
+function calcProgressiveTaxWon(baseWon) {
+  if (baseWon <= 0) return 0;
+  if (baseWon <= 14000000) return Math.round(baseWon * 0.06);
+  if (baseWon <= 50000000) return Math.round(baseWon * 0.15 - 1260000);
+  if (baseWon <= 88000000) return Math.round(baseWon * 0.24 - 5760000);
+  if (baseWon <= 150000000) return Math.round(baseWon * 0.35 - 15440000);
+  if (baseWon <= 300000000) return Math.round(baseWon * 0.38 - 19940000);
+  if (baseWon <= 500000000) return Math.round(baseWon * 0.40 - 25940000);
+  if (baseWon <= 1000000000) return Math.round(baseWon * 0.42 - 35940000);
+  return Math.round(baseWon * 0.45 - 65940000);
+}
+
+function calcSellTax() {
+  const sellWon = parseWonInput("sellPrice");
+  const origWon = parseWonInput("sellOrigPrice");
+  const expWon = parseWonInput("sellExpense");
+  const gainWon = sellWon - origWon - expWon;
+  const baseWon = Math.max(0, gainWon - 2500000);
+  const natTaxWon = calcProgressiveTaxWon(baseWon);
+  const locTaxWon = Math.round(natTaxWon * 0.1);
+  const totalTaxWon = natTaxWon + locTaxWon;
+  const netWon = sellWon - totalTaxWon;
+  document.getElementById("sellResult").innerHTML = `
+    <div class="tax-row"><span>양도차익 (경비 제외)</span><strong>${gainWon >= 0 ? formatWon(gainWon) : "-" + formatWon(Math.abs(gainWon))}</strong></div>
+    <div class="tax-row"><span>과세표준 (기본공제 250만)</span><strong>${formatWon(baseWon)}</strong></div>
+    <div class="tax-row"><span>양도세 + 지방소득세(10%)</span><strong>${formatWon(totalTaxWon)}</strong></div>
+    <div class="tax-row total"><span>세후 예상 실수령액</span><strong>${formatWon(Math.max(0, netWon))}</strong></div>
+  `;
+}
+
+["buyPrice", "buyTransfer", "buyStamp"].forEach(id => {
+  const el = document.getElementById(id);
+  el.addEventListener("input", () => {
+    formatCommaInput(el);
+    if (id === "buyPrice") {
+      const p = parseWonInput("buyPrice");
+      const st = getStampTax(p);
+      document.getElementById("buyStamp").value = st > 0 ? st.toLocaleString() : "0";
+    }
+    calcBuyTax();
+  });
+});
+["sellPrice", "sellOrigPrice", "sellExpense"].forEach(id => {
+  const el = document.getElementById(id);
+  el.addEventListener("input", () => {
+    formatCommaInput(el);
+    calcSellTax();
+  });
+});
+</script>
+</body>
+</html>
