@@ -1035,14 +1035,14 @@ window.openDetail = function(id) {
   document.getElementById("dDetails").innerHTML = lines;
 
   const meta = getItemTaxMeta(item);
-  const transferTxt = item.transferNote
-    ? item.transferNote
-    : (item.transferFee !== undefined ? `${Number(item.transferFee).toLocaleString()}원` : "확인 후 안내");
+  const transferRow = item.transferNote
+    ? `<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-top:2px;"><span style="flex-shrink:0;white-space:nowrap;">명의개서료</span><strong style="text-align:right;line-height:1.5;word-break:keep-all;">${item.transferNote.replace(/\s*\/\s*/g, "<br>")}</strong></div>`
+    : `<div style="display:flex;justify-content:space-between;gap:12px;margin-top:2px;"><span style="flex-shrink:0;white-space:nowrap;">명의개서료</span><strong style="white-space:nowrap;">${item.transferFee !== undefined ? `${Number(item.transferFee).toLocaleString()}원` : "확인 후 안내"}</strong></div>`;
   document.getElementById("dFees").innerHTML = `
-    <div style="font-weight:600;color:var(--burgundy);margin-bottom:4px;">부대비용 안내</div>
-    <div style="display:flex;justify-content:space-between;"><span>취득세율</span><strong>${meta.rateLabel}</strong></div>
-    <div style="display:flex;justify-content:space-between;"><span>인지대</span><strong>${meta.stampWon.toLocaleString()}원</strong></div>
-    <div style="display:flex;justify-content:space-between;"><span>명의개서료</span><strong>${transferTxt}</strong></div>
+    <div style="font-weight:600;color:var(--burgundy);margin-bottom:6px;">부대비용 안내</div>
+    <div style="display:flex;justify-content:space-between;gap:12px;"><span style="flex-shrink:0;white-space:nowrap;">취득세율</span><strong style="white-space:nowrap;">${meta.rateLabel}</strong></div>
+    <div style="display:flex;justify-content:space-between;gap:12px;margin-top:2px;"><span style="flex-shrink:0;white-space:nowrap;">인지대</span><strong style="white-space:nowrap;">${meta.stampWon.toLocaleString()}원</strong></div>
+    ${transferRow}
   `;
 
   document.getElementById("dToCalcBtn").onclick = () => {
