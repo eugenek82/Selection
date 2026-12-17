@@ -591,6 +591,7 @@
 
 <div class="bottom-bar">
   <div class="bottom-inner">
+    <button type="button" class="btn-link btn-secondary hidden" id="bottomBackToSearchBtn" style="flex:0 0 auto;padding:12px 14px;cursor:pointer;font-family:inherit;color:var(--burgundy);border-color:var(--burgundy);">← 매물 목록</button>
     <a class="btn-link btn-primary" href="tel:010-8712-7722">전화 문의 · 010-8712-7722</a>
   </div>
 </div>
@@ -1235,6 +1236,7 @@ document.getElementById("tabSearchBtn").addEventListener("click", () => {
   document.getElementById("tabTaxBtn").classList.remove("active");
   document.getElementById("searchPanel").classList.remove("hidden");
   document.getElementById("taxPanel").classList.add("hidden");
+  document.getElementById("bottomBackToSearchBtn").classList.add("hidden");
 });
 
 document.getElementById("tabTaxBtn").addEventListener("click", () => {
@@ -1242,8 +1244,14 @@ document.getElementById("tabTaxBtn").addEventListener("click", () => {
   document.getElementById("tabSearchBtn").classList.remove("active");
   document.getElementById("taxPanel").classList.remove("hidden");
   document.getElementById("searchPanel").classList.add("hidden");
+  document.getElementById("bottomBackToSearchBtn").classList.remove("hidden");
   calcBuyTax();
   calcSellTax();
+});
+
+document.getElementById("bottomBackToSearchBtn").addEventListener("click", () => {
+  document.getElementById("tabSearchBtn").click();
+  window.scrollTo({ top: 0, behavior: "smooth" });
 });
 
 let buyTaxRate = 0.022;
