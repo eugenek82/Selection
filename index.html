@@ -858,23 +858,24 @@ let state = {
 };
 
 function getAllListings() {
-  const map = new Map();
-  for (const item of DEFAULT_LISTINGS) {
-    if (localStorage.getItem("deleted_" + item.id) === "1") continue;
-    const saved = localStorage.getItem("listing_" + item.id);
-    map.set(item.id, saved ? JSON.parse(saved) : item);
-  }
+  const customNew = [];
   for (let i = 0; i < localStorage.length; i++) {
     const k = localStorage.key(i);
     if (k && k.startsWith("listing_")) {
       const id = k.slice(8);
       if (localStorage.getItem("deleted_" + id) === "1") continue;
-      if (!map.has(id)) {
-        try { map.set(id, JSON.parse(localStorage.getItem(k))); } catch {}
+      if (!DEFAULT_LISTINGS.some(d => d.id === id)) {
+        try { customNew.push(JSON.parse(localStorage.getItem(k))); } catch {}
       }
     }
   }
-  return Array.from(map.values()).sort((a, b) => a.price - b.price);
+  const defaults = [];
+  for (const item of DEFAULT_LISTINGS) {
+    if (localStorage.getItem("deleted_" + item.id) === "1") continue;
+    const saved = localStorage.getItem("listing_" + item.id);
+    defaults.push(saved ? JSON.parse(saved) : item);
+  }
+  return [...customNew, ...defaults];
 }
 
 function formatMoney(manwon) {
