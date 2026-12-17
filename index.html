@@ -677,62 +677,6 @@
 <script>
 const DEFAULT_LISTINGS = [
   {
-    id: "sono_half_family",
-    name: "소노호텔앤리조트 하프 패밀리",
-    price: 370,
-    form: "등기제",
-    region: "전국",
-    type: "리조트",
-    urgent: true,
-    transferFee: 394000,
-    stampFee: 20000,
-    note: "가족 4인(카드 4장) · 연 20박(성수기 추첨 없음) · 오션월드·직영골프장 30~50% 할인"
-  },
-  {
-    id: "sono_suite",
-    name: "소노호텔앤리조트 스위트",
-    price: 1050,
-    form: "등기제",
-    region: "전국",
-    type: "리조트",
-    urgent: true,
-    transferFee: 394000,
-    note: "가족 5인(카드 5장) · 연 45박(30+주중15) · 오션월드·스키 30~50% / 직영골프 30% 할인"
-  },
-  {
-    id: "kensington_16",
-    name: "켄싱턴리조트 16평 미통합",
-    price: 130,
-    form: "등기제",
-    region: "전국",
-    type: "리조트",
-    urgent: true,
-    transferFee: 363000,
-    note: "회원 4인 등재 · 설악·경주·충주·제주 5곳 회원가 연 30박 (타 지점 준회원가)"
-  },
-  {
-    id: "volcano_master",
-    name: "제주 볼카노CC 마스터 이용권",
-    price: 1100,
-    form: "이용권",
-    region: "제주",
-    type: "이용권",
-    urgent: true,
-    transferFee: 880000,
-    note: "그린피: 1인 주중 4.8만 / 주말 10.2만 (개소세 없음 · 카트비 별도) · 연 20회 무기명 4인 라운딩 · 위임 가능"
-  },
-  {
-    id: "shineville_gold",
-    name: "제주 샤인빌CC 골드 회원권",
-    price: 850,
-    form: "이용권",
-    region: "제주",
-    type: "이용권",
-    urgent: true,
-    transferFee: 880000,
-    note: "분양가 990만 · 정1+동반3 · 무기명 4인 위임 · 월 8회 예약(위임 월 4회) · 소멸형(2033년 1월 만기)"
-  },
-  {
     id: "springdale_platinum",
     name: "제주 스프링데일CC 이용권 (플래티넘 소멸형)",
     price: 900,
@@ -744,64 +688,6 @@ const DEFAULT_LISTINGS = [
     note: "분양가 1,320만(2039년 만기·명의변경 횟수 제한 없음) · 무기명 4인 위임 무제한 · 1일 최대 2팀 · 그린피: 무기명 주중 5.5만/주말 8.5만 · 동반팀 주중 6.5만/주말 9.5만 · 골프텔 회원대우 · 개인↔법인 교차"
   },
   {
-    id: "tamius_deluxe_gold",
-    name: "타미우스CC 디럭스골드",
-    price: 1500,
-    form: "등기제",
-    region: "제주",
-    type: "리조트",
-    urgent: true,
-    transferFee: 800000,
-    transferNote: "개인 800,000원 / 법인 1,500,000원",
-    note: "평생회원권(등기제·개인/법인 교차) · 정1+동반3 · 무기명 위임 월 2회 · 그린피(개소세 별도): 정 4/7만 · 동반 7/9만 · 위임 7.5/10.5만 · 골프텔(20·42평) 연 12박"
-  },
-  {
-    id: "bobos_haesolia",
-    name: "보보스CC 통합회원권 (용인 해솔리아CC)",
-    price: 1800,
-    form: "이용권",
-    region: "수도권",
-    type: "이용권",
-    urgent: true,
-    transferFee: 330000,
-    note: "그린피: 해솔리아 주중·주말 30% 할인 (이벤트 중복 적용) · 일본 보보스 이용 · 중복 가능 구좌"
-  },
-  {
-    id: "hanwha_suite_corp",
-    name: "한화리조트 스위트 법인 무기명",
-    price: 1950,
-    form: "등기제",
-    region: "전국",
-    type: "리조트",
-    urgent: true,
-    transferFee: 550000,
-    note: "VAT 포함 · 33~38평(로얄 업그레이드 가능) · 무기명카드 · 전국 체인 연 30박 회원가"
-  },
-  {
-    id: "tamius_zeus",
-    name: "타미우스CC 제우스플러스",
-    price: 3300,
-    form: "등기제",
-    region: "제주",
-    type: "리조트",
-    urgent: true,
-    transferFee: 800000,
-    transferNote: "개인 800,000원 / 법인 1,500,000원",
-    note: "정1+지정1+동반+무기명(위임) · 그린피(개소세 별도): 정회원 면제 / 지정 주중 면제·주말 3만 / 동반 5.5·8.5만 / 무기명 6.5·9.5만 · 연 3회 팀 면제(개소세 별도) · 주중 2인 · 골프텔 회원대우"
-  },
-  {
-    id: "tamius_zeus_4100",
-    name: "타미우스CC 제우스 회원권",
-    price: 4100,
-    form: "회원제",
-    region: "제주",
-    type: "리조트",
-    urgent: true,
-    transferFee: 800000,
-    transferNote: "개인 800,000원 / 법인 1,500,000원",
-    note: "20년 반환형 · 정1+지정1+동반+무기명(위임) · 그린피(개소세 별도): 정회원 면제 / 지정 주중 면제·주말 3만 / 동반 5.5·8.5만 / 무기명 6.5·9.5만 · 연 3회 팀 면제(개소세 별도) · 주중 2인 · 골프텔 회원대우"
-  },
-  {
     id: "yjc_yeoju_share",
     name: "YJC골프클럽(구 여주CC) 주주회원권",
     price: 4070,
@@ -811,6 +697,29 @@ const DEFAULT_LISTINGS = [
     urgent: true,
     transferFee: 770000,
     note: "구 여주CC · 주식 포함 · 정1 · 그린피: 주중 10.9만/주말 12.9만(비수기 6만·6.9만~) · 위임 불가 · 개인↔법인 가능"
+  },
+  {
+    id: "tamius_deluxe_gold",
+    name: "타미우스CC 디럭스골드",
+    price: 1500,
+    form: "등기제",
+    region: "제주",
+    type: "리조트",
+    urgent: true,
+    transferFee: 800000,
+    transferNote: "개인 800,000원 / 법인 1,500,000원",
+    note: "평생회원권(등기제·개인/법인 교차) · 정1+동반3 · 무기명 위임 월 2회 · 그린피(개소세 별도): 정 4/7만 · 동반 7/9만 · 위임 7.5/10.5만 · 골프텔 연 12박"
+  },
+  {
+    id: "shineville_gold",
+    name: "제주 샤인빌CC 골드 회원권",
+    price: 850,
+    form: "이용권",
+    region: "제주",
+    type: "이용권",
+    urgent: true,
+    transferFee: 880000,
+    note: "분양가 990만 · 정1+동반3 · 무기명 4인 위임 · 월 8회 예약(위임 월 4회) · 소멸형(2033년 1월 만기)"
   },
   {
     id: "cheonryong_weekday",
@@ -833,6 +742,97 @@ const DEFAULT_LISTINGS = [
     urgent: true,
     transferFee: 770000,
     note: "그린피: 정회원·무기명 6.1만/7.6만 · 동반·위임 9.1만/11.1만(개소세 포함) · 정2+동반3+무기명1 · 골프텔 연 30박"
+  },
+  {
+    id: "tamius_zeus_4100",
+    name: "타미우스CC 제우스 회원권",
+    price: 4100,
+    form: "회원제",
+    region: "제주",
+    type: "리조트",
+    urgent: true,
+    transferFee: 800000,
+    transferNote: "개인 800,000원 / 법인 1,500,000원",
+    note: "20년 반환형 · 정1+지정1+동반+무기명(위임) · 그린피(개소세 별도): 정회원 면제 / 지정 주중 면제·주말 3만 / 동반 5.5·8.5만 / 무기명 6.5·9.5만 · 연 3회 팀 면제(개소세 별도) · 주중 2인 · 골프텔 회원대우"
+  },
+  {
+    id: "tamius_zeus",
+    name: "타미우스CC 제우스플러스",
+    price: 3300,
+    form: "등기제",
+    region: "제주",
+    type: "리조트",
+    urgent: true,
+    transferFee: 800000,
+    transferNote: "개인 800,000원 / 법인 1,500,000원",
+    note: "정1+지정1+동반+무기명(위임) · 그린피(개소세 별도): 정회원 면제 / 지정 주중 면제·주말 3만 / 동반 5.5·8.5만 / 무기명 6.5·9.5만 · 연 3회 팀 면제(개소세 별도) · 주중 2인 · 골프텔 회원대우"
+  },
+  {
+    id: "hanwha_suite_corp",
+    name: "한화리조트 스위트 법인 무기명",
+    price: 1950,
+    form: "등기제",
+    region: "전국",
+    type: "리조트",
+    urgent: true,
+    transferFee: 550000,
+    note: "VAT 포함 · 33~38평(로얄 업그레이드 가능) · 무기명카드 · 전국 체인 연 30박 회원가"
+  },
+  {
+    id: "bobos_haesolia",
+    name: "보보스CC 통합회원권 (용인 해솔리아CC)",
+    price: 1800,
+    form: "이용권",
+    region: "수도권",
+    type: "이용권",
+    urgent: true,
+    transferFee: 330000,
+    note: "그린피: 해솔리아 주중·주말 30% 할인 (이벤트 중복 적용) · 일본 보보스 이용 · 중복 가능 구좌"
+  },
+  {
+    id: "volcano_master",
+    name: "제주 볼카노CC 마스터 이용권",
+    price: 1100,
+    form: "이용권",
+    region: "제주",
+    type: "이용권",
+    urgent: true,
+    transferFee: 880000,
+    note: "그린피: 1인 주중 4.8만 / 주말 10.2만 (개소세 없음 · 카트비 별도) · 연 20회 무기명 4인 라운딩 · 위임 가능"
+  },
+  {
+    id: "kensington_16",
+    name: "켄싱턴리조트 16평 미통합",
+    price: 130,
+    form: "등기제",
+    region: "전국",
+    type: "리조트",
+    urgent: true,
+    transferFee: 363000,
+    note: "회원 4인 등재 · 설악·경주·충주·제주 5곳 회원가 연 30박 (타 지점 준회원가)"
+  },
+  {
+    id: "sono_suite",
+    name: "소노호텔앤리조트 스위트",
+    price: 1050,
+    form: "등기제",
+    region: "전국",
+    type: "리조트",
+    urgent: true,
+    transferFee: 394000,
+    note: "가족 5인(카드 5장) · 연 45박(30+주중15) · 오션월드·스키 30~50% / 직영골프 30% 할인"
+  },
+  {
+    id: "sono_half_family",
+    name: "소노호텔앤리조트 하프 패밀리",
+    price: 370,
+    form: "등기제",
+    region: "전국",
+    type: "리조트",
+    urgent: true,
+    transferFee: 394000,
+    stampFee: 20000,
+    note: "가족 4인(카드 4장) · 연 20박(성수기 추첨 없음) · 오션월드·직영골프장 30~50% 할인"
   }
 ];
 
