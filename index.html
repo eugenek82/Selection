@@ -422,10 +422,11 @@
     max-width: 480px;
     background: var(--surface);
     border-radius: 16px;
-    padding: 18px;
+    padding: 18px 18px calc(22px + env(safe-area-inset-bottom));
     border: 1px solid var(--border);
-    max-height: 88vh;
+    max-height: 82dvh;
     overflow-y: auto;
+    position: relative;
   }
   .modal h2 {
     margin: 0 0 12px;
@@ -596,7 +597,10 @@
 
 <div class="modal-backdrop" id="detailBackdrop">
   <div class="modal">
-    <div class="badges" id="dBadges" style="margin-bottom:6px;"></div>
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px;">
+      <div class="badges" id="dBadges" style="margin-bottom:0;"></div>
+      <button type="button" class="btn-ghost" onclick="document.getElementById('detailBackdrop').classList.remove('open')" style="padding:4px 10px;font-size:13px;flex-shrink:0;">✕ 닫기</button>
+    </div>
     <h2 id="dTitle" style="margin:0 0 10px;"></h2>
     <div class="price-block" style="margin-bottom:12px;">
       <div class="price-main">
